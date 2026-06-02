@@ -1,0 +1,46 @@
+<section class="details" aria-live="polite">
+  <ng-container *ngIf="flight; else emptyState">
+    <div class="details__header">
+      <div>
+        <p>Selected flight</p>
+        <h2>{{ flight.flightNumber }}</h2>
+      </div>
+      <span class="status-pill" [class]="flight.status.toLowerCase()">{{ flight.status }}</span>
+    </div>
+
+    <dl class="details__grid">
+      <div>
+        <dt>Callsign</dt>
+        <dd>{{ flight.callsign }}</dd>
+      </div>
+      <div>
+        <dt>Aircraft</dt>
+        <dd>{{ flight.aircraftType }}</dd>
+      </div>
+      <div>
+        <dt>Origin</dt>
+        <dd>{{ flight.origin.code }} - {{ flight.origin.city }}</dd>
+      </div>
+      <div>
+        <dt>Destination</dt>
+        <dd>{{ flight.destination.code }} - {{ flight.destination.city }}</dd>
+      </div>
+      <div>
+        <dt>Estimated departure</dt>
+        <dd>{{ flight.estimatedDepartureTime | date: 'medium' }}</dd>
+      </div>
+      <div>
+        <dt>Estimated arrival</dt>
+        <dd>{{ flight.estimatedArrivalTime | date: 'medium' }}</dd>
+      </div>
+    </dl>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="details__empty">
+      <span aria-hidden="true">✈</span>
+      <h2>No flight selected</h2>
+      <p>Select a marker or choose a flight from the list to inspect route and operational details.</p>
+    </div>
+  </ng-template>
+</section>

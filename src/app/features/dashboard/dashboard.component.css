@@ -1,0 +1,271 @@
+.dashboard-page {
+  background: radial-gradient(circle at top left, #e0f2fe 0, rgba(224, 242, 254, 0) 34%), #eef2f7;
+  color: #0f172a;
+  min-height: 100vh;
+  padding: clamp(1rem, 2.4vw, 2rem);
+}
+
+.hero {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0 auto 1.4rem;
+  max-width: 1680px;
+}
+
+.eyebrow,
+.panel-title p {
+  color: #0284c7;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin: 0 0 0.7rem;
+}
+
+.hero span {
+  color: #64748b;
+  display: block;
+  max-width: 720px;
+}
+
+.hero__badge {
+  align-items: center;
+  background: #0f172a;
+  border-radius: 999px;
+  color: #ffffff;
+  display: flex;
+  flex: 0 0 auto;
+  font-size: 0.84rem;
+  font-weight: 800;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+}
+
+.hero__badge span {
+  background: #22c55e;
+  border-radius: 50%;
+  height: 10px;
+  width: 10px;
+}
+
+.kpi-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 auto 1.2rem;
+  max-width: 1680px;
+}
+
+.operations-layout {
+  align-items: stretch;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: 1680px;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.filter-panel,
+.flight-list {
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  padding: 1.2rem;
+}
+
+.panel-title {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-title--compact {
+  margin-bottom: 0.7rem;
+}
+
+.panel-title h2 {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.panel-title button {
+  background: #f1f5f9;
+  border: 0;
+  border-radius: 999px;
+  color: #334155;
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0.55rem 0.85rem;
+}
+
+.panel-title button:hover,
+.panel-title button:focus-visible {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.filter-panel label {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.filter-panel span {
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.filter-panel input,
+.filter-panel select {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  color: #0f172a;
+  font: inherit;
+  min-height: 44px;
+  outline: none;
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+
+.filter-panel input:focus,
+.filter-panel select:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16);
+}
+
+.filter-row {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.map-card {
+  min-width: 0;
+}
+
+.flight-list__items {
+  display: grid;
+  gap: 0.7rem;
+  max-height: 380px;
+  overflow: auto;
+  padding-right: 0.2rem;
+}
+
+.flight-list__items button {
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+  padding: 0.85rem;
+  text-align: left;
+}
+
+.flight-list__items button:hover,
+.flight-list__items button:focus-visible,
+.flight-list__items button.is-selected {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+  outline: none;
+}
+
+.flight-list__items strong,
+.flight-list__items small {
+  display: block;
+}
+
+.flight-list__items strong {
+  font-size: 0.95rem;
+}
+
+.flight-list__items small {
+  color: #64748b;
+  font-size: 0.78rem;
+  margin-top: 0.2rem;
+}
+
+.flight-list__items em {
+  border-radius: 999px;
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 900;
+  padding: 0.38rem 0.55rem;
+}
+
+.flight-list__items em.active {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.flight-list__items em.delayed {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.flight-list__items em.arrived {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .operations-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flight-list {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-page {
+    padding: 0.9rem;
+  }
+
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .kpi-grid,
+  .side-panel,
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+}

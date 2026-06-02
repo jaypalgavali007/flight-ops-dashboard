@@ -1,0 +1,98 @@
+<main class="dashboard-page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Aviation operations control</p>
+      <h1>Flight Tracking Dashboard</h1>
+      <span>Monitor active routes, delays, arrivals, and route-level details in one operational view.</span>
+    </div>
+    <div class="hero__badge" aria-label="Dashboard status: mocked live data">
+      <span></span>
+      Mock live feed
+    </div>
+  </header>
+
+  <section class="kpi-grid" *ngIf="kpis$ | async as kpis" aria-label="Flight operation KPI summary">
+    <app-kpi-card label="Total flights" [value]="kpis.total" hint="All monitored flights"></app-kpi-card>
+    <app-kpi-card label="Active flights" [value]="kpis.active" hint="Currently airborne" tone="success"></app-kpi-card>
+    <app-kpi-card label="Delayed flights" [value]="kpis.delayed" hint="Requires attention" tone="warning"></app-kpi-card>
+    <app-kpi-card label="Arrived flights" [value]="kpis.arrived" hint="Completed sectors"></app-kpi-card>
+  </section>
+
+  <section class="operations-layout">
+    <aside class="side-panel" aria-label="Flight controls and selected flight information">
+      <form class="filter-panel" [formGroup]="filterForm" aria-label="Flight search and filters">
+        <div class="panel-title">
+          <div>
+            <p>Controls</p>
+            <h2>Search & filters</h2>
+          </div>
+          <button type="button" (click)="clearFilters()">Reset</button>
+        </div>
+
+        <label>
+          <span>Search by callsign</span>
+          <input type="search" formControlName="callsign" placeholder="Example: AIC101" autocomplete="off">
+        </label>
+
+        <label>
+          <span>Filter by status</span>
+          <select formControlName="status">
+            <option *ngFor="let status of statusOptions$ | async" [value]="status">{{ status }}</option>
+          </select>
+        </label>
+
+        <div class="filter-row">
+          <label>
+            <span>Origin</span>
+            <select formControlName="origin">
+              <option value="">All origins</option>
+              <option *ngFor="let airport of originAirports$ | async" [value]="airport">{{ airport }}</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Destination</span>
+            <select formControlName="destination">
+              <option value="">All destinations</option>
+              <option *ngFor="let airport of destinationAirports$ | async" [value]="airport">{{ airport }}</option>
+            </select>
+          </label>
+        </div>
+      </form>
+
+      <app-flight-details-panel [flight]="selectedFlight"></app-flight-details-panel>
+
+      <section class="flight-list" *ngIf="filteredFlights$ | async as filteredFlights" aria-label="Filtered flights list">
+        <div class="panel-title panel-title--compact">
+          <div>
+            <p>Flights</p>
+            <h2>{{ filteredFlights.length }} result{{ filteredFlights.length === 1 ? '' : 's' }}</h2>
+          </div>
+        </div>
+
+        <div class="flight-list__items">
+          <button
+            type="button"
+            *ngFor="let flight of filteredFlights; trackBy: trackFlight"
+            [class.is-selected]="selectedFlight?.id === flight.id"
+            (click)="selectFlight(flight)"
+            [attr.aria-label]="'Select flight ' + flight.flightNumber + ' from ' + flight.origin.code + ' to ' + flight.destination.code">
+            <span>
+              <strong>{{ flight.flightNumber }}</strong>
+              <small>{{ flight.callsign }} · {{ flight.aircraftType }}</small>
+            </span>
+            <em [class]="flight.status.toLowerCase()">{{ flight.origin.code }} → {{ flight.destination.code }}</em>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="map-card" *ngIf="filteredFlights$ | async as filteredFlights" aria-label="Interactive flight map area">
+      <app-flight-map
+        [flights]="filteredFlights"
+        [selectedFlight]="selectedFlight"
+        (flightSelected)="selectFlight($event)">
+      </app-flight-map>
+    </section>
+  </section>
+</main>

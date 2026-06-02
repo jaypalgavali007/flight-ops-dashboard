@@ -1,0 +1,7 @@
+<article class="kpi-card" [class]="tone" [attr.aria-label]="label + ': ' + value">
+  <div class="kpi-card__meta">
+    <p>{{ label }}</p>
+    <span *ngIf="hint">{{ hint }}</span>
+  </div>
+  <strong>{{ value }}</strong>
+</article>
